@@ -1,1892 +1,1110 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>minivlog</title>
-  <style>
-    :root {
-      --bg-color: #ffffff;
-      --text-color: #111111;
-      --sub-text: #666666;
-      --border-color: #e5e5e5;
-      --card-bg: #fafafa;
-      --primary-red: #ff3b30;
-      --primary-blue: #007aff;
-      --primary-yellow: #ffcc00;
-      --primary-green: #34c759;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #20232b;
+  --muted: #8b909b;
+  --line: #e9ebef;
+  --primary: #6558e8;
+  --primary-light: #f0efff;
+  --danger: #e35d6a;
+  --green: #2d9d78;
+  --radius: 18px;
+}
 
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
+* { box-sizing: border-box; }
 
-    #app {
-      width: 100%;
-      max-width: 430px;
-      height: 100vh;
-      max-height: 932px;
-      background-color: var(--bg-color);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 0 20px rgba(0,0,0,0.05);
-    }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
+}
 
-    @media (min-width: 431px) {
-      #app {
-        border: 1px solid var(--border-color);
-        border-radius: 40px;
-        margin: 20px 0;
-        height: 884px;
-      }
-    }
+button, input {
+  font: inherit;
+}
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border-color);
-      background-color: var(--bg-color);
-      z-index: 10;
-    }
+button { cursor: pointer; }
 
-    .brand {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      color: var(--text-color);
-      cursor: pointer;
-    }
+.app {
+  width: min(100% - 32px, 760px);
+  margin: 42px auto;
+}
 
-    .icon-btn {
-      background: none;
-      border: none;
-      font-size: 16px;
-      cursor: pointer;
-      color: var(--text-color);
-      padding: 6px;
-      border-radius: 50%;
-    }
-    .icon-btn:active {
-      background-color: var(--card-bg);
-    }
+header {
+  margin-bottom: 28px;
+}
 
-    .view-container {
-      flex: 1;
-      overflow-y: auto;
-      display: none;
-      flex-direction: column;
-      background-color: var(--bg-color);
-    }
-    .view-container.active {
-      display: flex;
-    }
+.eyebrow {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
 
-    /* Home View */
-    .hero-section {
-      padding: 30px 20px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--border-color);
-      background-color: var(--card-bg);
-    }
+h1 {
+  font-size: 30px;
+  margin: 0;
+  letter-spacing: -1px;
+}
 
-    .record-circle-btn {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background-color: var(--primary-red);
-      border: 4px solid #fff;
-      box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.1s ease;
-      margin-bottom: 12px;
-    }
-    .record-circle-btn:active {
-      transform: scale(0.95);
-    }
-    .record-circle-btn svg {
-      width: 28px;
-      height: 28px;
-      fill: #fff;
-      margin-bottom: 2px;
-    }
-    .record-circle-btn span {
-      color: #fff;
-      font-size: 11px;
-      font-weight: 600;
-    }
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
 
-    .project-section {
-      padding: 20px;
-      flex: 1;
-    }
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  background: #eaeaf0;
+  border-radius: 13px;
+  margin-bottom: 18px;
+}
 
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
+.tab {
+  flex: 1;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px;
+  color: #777b87;
+  background: transparent;
+  font-weight: 700;
+  font-size: 14px;
+}
 
-    .section-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--sub-text);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
+.tab.active {
+  color: var(--primary);
+  background: white;
+  box-shadow: 0 2px 8px #20232b0c;
+}
 
-    .action-btn-sm {
-      background-color: var(--text-color);
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 16px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
+.panel {
+  display: none;
+}
 
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      padding-bottom: 40px;
-    }
+.panel.active { display: block; }
 
-    .project-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s;
-    }
-    .project-card:active {
-      border-color: var(--text-color);
-    }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 15px;
+}
 
-    .project-thumb {
-      width: 100%;
-      aspect-ratio: 9/12;
-      background-color: #eee;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #aaa;
-      font-size: 12px;
-      position: relative;
-      overflow: hidden;
-    }
-    .project-thumb video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+.card-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
 
-    .project-info {
-      padding: 10px;
-    }
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #737987;
+  margin: 14px 0 7px;
+}
 
-    .project-name {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fafbfc;
+  border-radius: 11px;
+  padding: 13px 14px;
+  outline: none;
+  color: var(--text);
+  font-size: 14px;
+}
 
-    .project-meta {
-      font-size: 11px;
-      color: var(--sub-text);
-      display: flex;
-      justify-content: space-between;
-    }
+input:focus {
+  border-color: var(--primary);
+  background: white;
+}
 
-    .empty-state {
-      grid-column: span 2;
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--sub-text);
-      font-size: 14px;
-    }
+.primary-btn {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 11px;
+  color: white;
+  background: var(--primary);
+  font-weight: 800;
+  margin-top: 16px;
+}
 
-    /* Project Detail View */
-    .project-detail-header {
-      padding: 20px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .project-detail-title {
-      font-size: 18px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 200px;
-    }
-    .project-actions-bar {
-      padding: 16px 20px;
-      display: flex;
-      gap: 10px;
-    }
-    .btn-primary {
-      flex: 1;
-      background-color: var(--primary-red);
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-    .btn-secondary {
-      flex: 1;
-      background-color: var(--primary-blue);
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
+.primary-btn:active { opacity: .85; }
 
-    .video-list-container {
-      padding: 20px;
-      flex: 1;
-    }
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .video-item-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      overflow: hidden;
-      position: relative;
-    }
-    .video-thumb-box {
-      width: 100%;
-      aspect-ratio: 9/16;
-      background: #000;
-      position: relative;
-      cursor: pointer;
-    }
-    .video-thumb-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .video-item-info {
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .video-item-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .video-item-title {
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .video-item-btns {
-      display: flex;
-      gap: 4px;
-    }
-    .mini-btn {
-      background: #e5e5e5;
-      border: none;
-      padding: 2px 6px;
-      font-size: 11px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .mini-btn.danger {
-      background: #ff3b30;
-      color: #fff;
-    }
+.secondary-btn {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  padding: 10px 13px;
+  color: #555b68;
+  font-weight: 700;
+  font-size: 12px;
+}
 
-    /* Camera View */
-    .camera-screen {
-      flex: 1;
-      background: #000;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
-    .camera-preview {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-    .camera-top-bar {
-      position: absolute;
-      top: 16px;
-      left: 20px;
-      right: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 5;
-    }
-    .camera-control-bar {
-      position: absolute;
-      bottom: 30px;
-      left: 0;
-      right: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 5;
-      gap: 16px;
-    }
-    .mode-selector {
-      display: flex;
-      background: rgba(0,0,0,0.5);
-      backdrop-filter: blur(10px);
-      padding: 4px;
-      border-radius: 20px;
-      gap: 4px;
-    }
-    .mode-btn {
-      background: none;
-      border: none;
-      color: #aaa;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 16px;
-      cursor: pointer;
-    }
-    .mode-btn.active {
-      background: #fff;
-      color: #000;
-    }
-    .shutter-btn {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      border: 4px solid #fff;
-      background: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .shutter-inner {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: var(--primary-red);
-      transition: border-radius 0.2s, transform 0.2s;
-    }
-    .shutter-btn.recording .shutter-inner {
-      border-radius: 12px;
-      transform: scale(0.7);
-    }
-    .rec-timer {
-      color: #fff;
-      font-weight: 700;
-      font-size: 16px;
-      background: rgba(255,59,48,0.8);
-      padding: 4px 12px;
-      border-radius: 12px;
-      display: none;
-    }
-    .rec-timer.show {
-      display: inline-block;
-    }
+.danger-btn {
+  color: var(--danger);
+  border-color: #f3dadd;
+}
 
-    /* Preview & Player Screens */
-    .preview-screen, .player-screen {
-      flex: 1;
-      background: #000;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .preview-video, .player-video {
-      flex: 1;
-      width: 100%;
-      object-fit: contain;
-    }
-    .preview-actions {
-      padding: 20px;
-      background: rgba(0,0,0,0.8);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .btn-group-row {
-      display: flex;
-      gap: 10px;
-    }
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+}
 
-    /* Editor View */
-    .editor-container {
-      padding: 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .accordion-item {
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--card-bg);
-    }
-    .accordion-header {
-      padding: 14px 16px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      background: #fff;
-      border-bottom: 1px solid transparent;
-    }
-    .accordion-item.open .accordion-header {
-      border-bottom-color: var(--border-color);
-    }
-    .accordion-body {
-      padding: 16px;
-      display: none;
-      font-size: 13px;
-      color: var(--sub-text);
-      flex-direction: column;
-      gap: 12px;
-    }
-    .accordion-item.open .accordion-body {
-      display: flex;
-    }
+.word-count {
+  font-size: 13px;
+  font-weight: 800;
+}
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .form-group label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-color);
-    }
-    .form-input, .form-select {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 13px;
-      background: #fff;
-    }
+.word-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
 
-    /* Modals & Toasts */
-    .modal-backdrop {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.5);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      z-index: 100;
-      padding: 20px;
-    }
-    .modal-backdrop.active {
-      display: flex;
-    }
-    .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 340px;
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .modal-title {
-      font-size: 18px;
-      font-weight: 700;
-    }
-    .modal-input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
-    }
-    .modal-btns {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-    }
-    .btn-cancel {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-confirm {
-      background: var(--text-color);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-confirm.danger {
-      background: var(--primary-red);
-    }
+.word-item {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
 
-    .toast {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: rgba(0,0,0,0.85);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 500;
-      z-index: 200;
-      transition: transform 0.3s ease;
-      text-align: center;
-      max-width: 90%;
-    }
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
+.word-main { min-width: 0; }
 
-    #render-progress-box {
-      text-align: center;
-      gap: 12px;
-    }
-    .progress-bar-container {
-      width: 100%;
-      height: 8px;
-      background: #eee;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .progress-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--primary-red);
-      transition: width 0.2s;
-    }
-  </style>
+.word-en {
+  font-weight: 800;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.word-ko {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.word-stats {
+  color: #a0a4ad;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.word-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.word-actions button {
+  border: 1px solid var(--line);
+  background: white;
+  color: #777b87;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 35px 10px;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 9px;
+}
+
+.import-area {
+  border: 1px dashed #c9c5f8;
+  background: #f8f7ff;
+  padding: 18px;
+  border-radius: 13px;
+}
+
+.import-area p {
+  font-size: 12px;
+  color: #777b87;
+  line-height: 1.65;
+  margin: 7px 0 12px;
+}
+
+.file-label {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 11px 15px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#csvFile { display: none; }
+
+.notice {
+  font-size: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+  line-height: 1.6;
+  display: none;
+}
+
+.notice.show { display: block; }
+.notice.success { background: #effaf5; color: #27815f; }
+.notice.error { background: #fff1f1; color: #c44d58; }
+
+.quiz-question {
+  text-align: center;
+  padding: 28px 10px;
+}
+
+.quiz-number {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.quiz-word {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+
+.quiz-hint {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 15px;
+  margin-top: 16px;
+  min-height: 22px;
+}
+
+.quiz-answer {
+  margin-top: 20px;
+}
+
+.quiz-result {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.result-number {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 10px 0;
+}
+
+.quiz-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.quiz-actions button { flex: 1; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+.stat-box {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.suggestion-box {
+  display: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  margin-top: 5px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.suggestion {
+  padding: 10px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+}
+
+.suggestion:last-child { border-bottom: 0; }
+.suggestion:hover { background: var(--primary-light); }
+
+@media (max-width: 500px) {
+  .app { margin: 25px auto; }
+  h1 { font-size: 26px; }
+  .card { padding: 17px; }
+  .word-item { padding: 13px; }
+}
+</style>
 </head>
+
 <body>
+<div class="app">
 
-  <div id="app">
-    <!-- Header -->
-    <header>
-      <div class="brand" onclick="navigate('home')">minivlog</div>
-      <button class="icon-btn" onclick="navigate('settings')">⚙️</button>
-    </header>
+  <header>
+    <div class="eyebrow">MY STUDY SPACE</div>
+    <h1>Vocabulary</h1>
+    <div class="subtitle">나만의 단어장</div>
+  </header>
 
-    <!-- 1. Home View -->
-    <div id="view-home" class="view-container active">
-      <div class="hero-section">
-        <button class="record-circle-btn" onclick="openShootProjectSelector()">
-          <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
-          <span>촬영하기</span>
-        </button>
-      </div>
-      <div class="project-section">
-        <div class="section-header">
-          <span class="section-title">내 프로젝트</span>
-          <button class="action-btn-sm" onclick="openCreateProjectModal()">프로젝트 만들기</button>
-        </div>
-        <div id="project-grid" class="project-grid"></div>
-      </div>
-    </div>
-
-    <!-- 2. Project Detail View -->
-    <div id="view-project" class="view-container">
-      <div class="project-detail-header">
-        <button class="icon-btn" onclick="navigate('home')">← 홈</button>
-        <div id="current-project-title" class="project-detail-title">프로젝트 이름</div>
-        <button class="icon-btn" onclick="openEditProjectModal()">✏️</button>
-      </div>
-      <div class="project-actions-bar">
-        <button class="btn-primary" onclick="startShootingCurrentProject()">촬영하기</button>
-        <button class="btn-secondary" onclick="navigate('editor')">편집하기</button>
-      </div>
-      <div class="video-list-container">
-        <div class="section-header">
-          <span class="section-title">저장된 영상 목록</span>
-          <button class="icon-btn" style="font-size:12px; color:var(--primary-red);" onclick="confirmDeleteProject()">프로젝트 삭제</button>
-        </div>
-        <div id="video-grid" class="video-grid"></div>
-      </div>
-    </div>
-
-    <!-- 3. Camera View -->
-    <div id="view-camera" class="view-container">
-      <div class="camera-screen">
-        <div class="camera-top-bar">
-          <button class="icon-btn" style="color:#fff;" onclick="closeCamera()">✕ 닫기</button>
-          <div id="rec-timer" class="rec-timer">00:00</div>
-          <button class="icon-btn" style="color:#fff;" onclick="switchCamera()">🔄</button>
-        </div>
-        <video id="camera-preview" class="camera-preview" autoplay playsinline muted></video>
-        <div class="camera-control-bar">
-          <div class="mode-selector" id="camera-mode-selector">
-            <button class="mode-btn active" data-mode="free">자유</button>
-            <button class="mode-btn" data-mode="3">3초</button>
-            <button class="mode-btn" data-mode="5">5초</button>
-            <button class="mode-btn" data-mode="10">10초</button>
-          </div>
-          <button class="shutter-btn" id="shutter-btn" onclick="toggleRecording()">
-            <div class="shutter-inner"></div>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. Post-Record Preview View -->
-    <div id="view-preview" class="view-container">
-      <div class="preview-screen">
-        <video id="preview-video-player" class="preview-video" controls playsinline></video>
-        <div class="preview-actions">
-          <div class="btn-group-row">
-            <button class="btn-secondary" style="background:#444;" onclick="retakeVideo()">다시 촬영</button>
-            <button class="btn-primary" onclick="saveVideoAction(false)">저장</button>
-          </div>
-          <div class="btn-group-row">
-            <button class="btn-secondary" style="background:#333;" onclick="saveVideoAction(true)">저장하고 계속 촬영</button>
-            <button class="btn-secondary" style="background:#222;" onclick="saveVideoAndReturnProject()">저장 후 프로젝트</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. Video Player View -->
-    <div id="view-player" class="view-container">
-      <header>
-        <button class="icon-btn" onclick="navigate('project')">← 돌아가기</button>
-        <div id="player-title" style="font-size:14px; font-weight:600;">영상 재생</div>
-        <div></div>
-      </header>
-      <div class="player-screen">
-        <video id="active-video-player" class="player-video" controls playsinline></video>
-      </div>
-    </div>
-
-    <!-- 6. Integrated Editor View -->
-    <div id="view-editor" class="view-container">
-      <header>
-        <button class="icon-btn" onclick="navigate('project')">← 돌아가기</button>
-        <div style="font-size:16px; font-weight:700;">통합 편집</div>
-        <div></div>
-      </header>
-      <div class="editor-container">
-        
-        <!-- 1. Video Order & Management -->
-        <div class="accordion-item open">
-          <div class="accordion-header" onclick="toggleAccordion(this)">1. 영상 순서 및 삭제 관리 <span>▼</span></div>
-          <div class="accordion-body" id="editor-video-order-list"></div>
-        </div>
-
-        <!-- 2. Title Card Settings -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="toggleAccordion(this)">2. 타이틀 카드 설정 <span>▼</span></div>
-          <div class="accordion-body">
-            <div class="form-group">
-              <label><input type="checkbox" id="setting-title-use" onchange="saveProjectSettings()"> 타이틀 카드 사용</label>
-            </div>
-            <div class="form-group">
-              <label>타이틀 문구</label>
-              <input type="text" id="setting-title-text" class="form-input" placeholder="예: 나의 브이로그" oninput="saveProjectSettings()">
-            </div>
-            <div class="form-group">
-              <label>표시 시간 (초)</label>
-              <input type="number" id="setting-title-duration" class="form-input" value="3" min="1" max="10" oninput="saveProjectSettings()">
-            </div>
-            <div class="form-group">
-              <label>배경 선택</label>
-              <select id="setting-title-bg-select" class="form-select" onchange="saveProjectSettings()">
-                <option value="solid">단색 배경 (검정)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Project Default Subtitle Style -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="toggleAccordion(this)">3. 프로젝트 기본 자막 스타일 <span>▼</span></div>
-          <div class="accordion-body">
-            <div class="form-group">
-              <label>글자 크기</label>
-              <input type="number" id="setting-sub-size" class="form-input" value="42" oninput="saveProjectSettings()">
-            </div>
-            <div class="form-group">
-              <label>글자 색상</label>
-              <input type="color" id="setting-sub-color" value="#ffffff" onchange="saveProjectSettings()" style="height:38px; width:100%; border:1px solid var(--border-color); border-radius:8px; padding:2px; background:#fff;">
-            </div>
-            <div class="form-group">
-              <label>화면 위치</label>
-              <select id="setting-sub-position" class="form-select" onchange="saveProjectSettings()">
-                <option value="bottom">아래쪽</option>
-                <option value="center">중앙</option>
-                <option value="top">위쪽</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label><input type="checkbox" id="setting-sub-shadow" checked onchange="saveProjectSettings()"> 글자 그림자 사용</label>
-            </div>
-            <div class="form-group">
-              <label><input type="checkbox" id="setting-sub-bguse" checked onchange="saveProjectSettings()"> 자막 배경 박스 사용</label>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Per-Video Subtitle & Style -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="toggleAccordion(this)">4. 영상별 자막 문구 <span>▼</span></div>
-          <div class="accordion-body" id="editor-subtitles-list"></div>
-        </div>
-
-        <!-- 5. Timestamp Display Settings -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="toggleAccordion(this)">5. 촬영 시각 표시 설정 <span>▼</span></div>
-          <div class="accordion-body">
-            <div class="form-group">
-              <label><input type="checkbox" id="setting-show-timestamp" checked onchange="saveProjectSettings()"> 촬영 시각 표시 (예: 18:40)</label>
-            </div>
-            <div class="form-group">
-              <label>표시 위치</label>
-              <select id="setting-timestamp-pos" class="form-select" onchange="saveProjectSettings()">
-                <option value="top-left">좌측 상단</option>
-                <option value="top-right">우측 상단</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. Original Audio Settings -->
-        <div class="accordion-item">
-          <div class="accordion-header" onclick="toggleAccordion(this)">6. 영상별 원본 소리 설정 <span>▼</span></div>
-          <div class="accordion-body" id="editor-audio-list"></div>
-        </div>
-
-        <button class="btn-primary" style="margin-top: 10px; padding: 14px;" onclick="startStitchingAndExport()">완성본 영상 생성 (WebM 출력)</button>
-      </div>
-    </div>
-
-    <!-- 7. Export / Final Result View -->
-    <div id="view-export" class="view-container">
-      <header>
-        <button class="icon-btn" onclick="navigate('editor')">← 편집</button>
-        <div style="font-size:16px; font-weight:700;">완성본 결과</div>
-        <div></div>
-      </header>
-      <div class="preview-screen">
-        <video id="final-video-player" class="preview-video" controls playsinline></video>
-        <div class="preview-actions">
-          <button class="btn-primary" onclick="downloadFinalVideo()">기기에 다운로드 (WebM)</button>
-          <button class="btn-secondary" style="background:#333;" onclick="navigate('project')">프로젝트로 돌아가기</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 8. Settings View -->
-    <div id="view-settings" class="view-container">
-      <header>
-        <button class="icon-btn" onclick="navigate('home')">← 홈</button>
-        <div style="font-size:16px; font-weight:700;">설정 및 저장 공간</div>
-        <div></div>
-      </header>
-      <div class="editor-container" style="gap:16px;">
-        <h3>minivlog v0.4</h3>
-        <p style="font-size:13px; color:var(--sub-text);">모바일 웹 기반 개인 영상 기록 및 편집 도구</p>
-        <hr style="border:0; border-top:1px solid var(--border-color);">
-        <h4>저장 공간 사용량</h4>
-        <div id="storage-usage-box" style="font-size:13px; color:var(--text-color); background:var(--card-bg); padding:12px; border-radius:8px; border:1px solid var(--border-color);">
-          조회 중...
-        </div>
-        <p style="font-size:11px; color:var(--sub-text);">※ 브라우저 저장소는 영구 백업이 아니며 기기 환경에 따라 삭제될 수 있습니다.</p>
-        <hr style="border:0; border-top:1px solid var(--border-color);">
-        <h4>프로젝트별 영상 관리 및 삭제</h4>
-        <div id="storage-project-list" style="display:flex; flex-direction:column; gap:10px;"></div>
-      </div>
-    </div>
-
+  <div class="tabs">
+    <button class="tab active" data-tab="manage">단어 관리</button>
+    <button class="tab" data-tab="quiz">시험 보기</button>
   </div>
 
-  <!-- Modals -->
-  <div id="modal-project" class="modal-backdrop">
-    <div class="modal-box">
-      <div id="modal-project-title" class="modal-title">새 프로젝트 만들기</div>
-      <input type="text" id="modal-project-input" class="modal-input" placeholder="프로젝트 이름 입력">
-      <div class="modal-btns">
-        <button class="btn-cancel" onclick="closeModal('modal-project')">취소</button>
-        <button class="btn-confirm" onclick="submitProjectModal()">확인</button>
+  <!-- 단어 관리 -->
+  <section class="panel active" id="manage">
+
+    <div class="card">
+      <div class="card-title" id="formTitle">새 단어 추가</div>
+
+      <label class="field-label" for="englishInput">영어 단어</label>
+      <input id="englishInput" type="text" placeholder="예: accumulate" autocomplete="off">
+
+      <label class="field-label" for="koreanInput">한국어 뜻</label>
+      <input id="koreanInput" type="text" placeholder="뜻을 입력하거나 자동 검색">
+
+      <div id="suggestions" class="suggestion-box"></div>
+
+      <button class="primary-btn" id="saveWordBtn">단어 추가하기</button>
+      <button class="secondary-btn" id="cancelEditBtn" style="display:none;width:100%;margin-top:8px;">수정 취소</button>
+      <div class="hint">영어 단어를 입력하면 사전에서 뜻을 찾아볼 수 있어.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">여러 단어 한 번에 추가</div>
+
+      <div class="import-area">
+        <strong style="font-size:14px;">CSV 파일 가져오기</strong>
+        <p>
+          Google Sheets의 MyWords 탭에 단어를 붙여넣고<br>
+          파일 → 다운로드 → 쉼표로 구분된 값(.csv)을 선택해.<br>
+          다운로드한 파일을 여기서 불러오면 돼.
+        </p>
+
+        <label class="file-label" for="csvFile">CSV 파일 선택하기</label>
+        <input type="file" id="csvFile" accept=".csv,text/csv">
+        <div id="importNotice" class="notice"></div>
+      </div>
+
+      <div class="hint">
+        영어 단어와 한국어 뜻 두 열만 있어도 가져올 수 있어.
+        시험 기록 열이 비어 있다면 자동으로 0으로 처리해.
+        이미 등록된 단어는 건너뛰고 기존 기록은 유지해.
       </div>
     </div>
-  </div>
 
-  <div id="modal-shoot-selector" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-title">촬영할 프로젝트 선택</div>
-      <div id="shoot-selector-list" style="max-height: 200px; overflow-y: auto; display:flex; flex-direction:column; gap:8px;"></div>
-      <div class="modal-btns">
-        <button class="btn-cancel" onclick="closeModal('modal-shoot-selector')">취소</button>
-        <button class="btn-confirm" onclick="openCreateProjectModalFromSelector()">새로 만들기</button>
+    <div class="toolbar">
+      <div class="word-count" id="wordCount">총 0개</div>
+      <div style="display:flex;gap:7px;">
+        <button class="secondary-btn" id="exportBtn">CSV 내보내기</button>
       </div>
     </div>
-  </div>
 
-  <div id="modal-delete" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-title">프로젝트 삭제</div>
-      <p style="font-size: 14px; color: var(--sub-text);">정말 이 프로젝트를 삭제하시겠습니까? 속한 영상 데이터도 모두 함께 삭제됩니다.</p>
-      <div class="modal-btns">
-        <button class="btn-cancel" onclick="closeModal('modal-delete')">취소</button>
-        <button class="btn-confirm danger" onclick="executeDeleteProject()">삭제</button>
+    <div class="word-list" id="wordList"></div>
+  </section>
+
+  <!-- 시험 보기 -->
+  <section class="panel" id="quiz">
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-value" id="totalStat">0</div>
+        <div class="stat-label">등록 단어</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="testedStat">0</div>
+        <div class="stat-label">누적 응시</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="accuracyStat">0%</div>
+        <div class="stat-label">정답률</div>
       </div>
     </div>
-  </div>
 
-  <!-- Render Progress Modal -->
-  <div id="modal-render" class="modal-backdrop">
-    <div class="modal-box" id="render-progress-box">
-      <div class="modal-title">영상 제작 중...</div>
-      <p id="render-status-text" style="font-size:13px; color:var(--sub-text);">영상을 합치고 있습니다 (0%)</p>
-      <div class="progress-bar-container">
-        <div id="render-progress-fill" class="progress-bar-fill"></div>
+    <div class="card">
+      <div class="card-title">랜덤 단어 시험</div>
+
+      <div id="quizStart">
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;">
+          등록된 단어 중 무작위로 출제해.<br>
+          영어 단어를 보고 한국어 뜻을 입력하면 돼.
+        </p>
+        <button class="primary-btn" id="startQuizBtn">시험 시작하기</button>
+      </div>
+
+      <div id="quizPlaying" style="display:none;">
+        <div class="quiz-question">
+          <div class="quiz-number" id="quizNumber"></div>
+          <div class="quiz-word" id="quizWord"></div>
+          <div class="quiz-hint" id="quizHint"></div>
+        </div>
+
+        <input type="text" id="quizInput" class="quiz-answer" placeholder="한국어 뜻 입력" autocomplete="off">
+
+        <div class="quiz-actions">
+          <button class="secondary-btn" id="hintBtn">초성 힌트</button>
+          <button class="primary-btn" id="checkBtn" style="margin:0;">정답 확인</button>
+        </div>
+
+        <div id="answerFeedback" class="notice"></div>
+        <button class="primary-btn" id="nextBtn" style="display:none;">다음 문제</button>
+      </div>
+
+      <div id="quizFinished" class="quiz-result" style="display:none;">
+        <div style="font-weight:800;">시험 완료!</div>
+        <div class="result-number" id="finalScore"></div>
+        <div id="finalMessage" style="font-size:13px;color:var(--muted);"></div>
+        <button class="primary-btn" id="restartQuizBtn">다시 시험 보기</button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="toast" class="toast">알림 메시지</div>
+</div>
 
-  <script>
-    let projects = [];
-    let currentProjectId = null;
-    let currentVideoId = null;
-    let projectModalMode = 'create';
+<script>
+const STORAGE_KEY = "myWords";
 
-    let db = null;
-    const DB_NAME = 'minivlog_db';
-    const DB_VERSION = 1;
+const DICTIONARY_CSV_URL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7aHvetHCCbJy5_SKJDE5dWoQdRk-NdK68M3hhcuKeTJvLvut6nABqHUvOe6eqQqVf9YicaVTPEOMa/pub?output=csv";
 
-    let mediaStream = null;
-    let mediaRecorder = null;
-    let recordedChunks = [];
-    let recordTimerInterval = null;
-    let recordSeconds = 0;
-    let activeCameraMode = 'free';
-    let currentFacingMode = 'environment';
-    let recordedBlobUrl = null;
-    let pendingRecordedBlob = null;
-    let pendingRecordedStartTime = null;
-    let finalStitchedBlob = null;
+let words = loadWords();
+let dictionary = [];
+let editingId = null;
 
-    function initDB() {
-      return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-        request.onerror = (e) => reject("저장소 초기화 실패");
-        request.onsuccess = (e) => { db = e.target.result; resolve(db); };
-        request.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains('videos')) {
-            const store = database.createObjectStore('videos', { keyPath: 'id' });
-            store.createIndex('projectId', 'projectId', { unique: false });
-          }
-        };
-      });
+let quizWords = [];
+let quizIndex = 0;
+let quizCorrect = 0;
+let currentAnswered = false;
+
+const $ = id => document.getElementById(id);
+
+function makeId() {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  return "word_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+}
+
+function normalizeWord(word) {
+  return {
+    id: word.id || makeId(),
+    english: String(word.english || "").trim(),
+    korean: String(word.korean || "").trim(),
+    testedCount: Number(word.testedCount) || 0,
+    correctCount: Number(word.correctCount) || 0
+  };
+}
+
+function loadWords() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved.map(normalizeWord) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveWords() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(words));
+  renderWords();
+  updateStats();
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function showNotice(element, message, type) {
+  element.textContent = message;
+  element.className = "notice show " + type;
+}
+
+function renderWords() {
+  $("wordCount").textContent = `총 ${words.length}개`;
+
+  const list = $("wordList");
+
+  if (!words.length) {
+    list.innerHTML = '<div class="empty">아직 등록된 단어가 없어.</div>';
+    return;
+  }
+
+  list.innerHTML = words.map(word => `
+    <div class="word-item">
+      <div class="word-main">
+        <div class="word-en">${escapeHtml(word.english)}</div>
+        <div class="word-ko">${escapeHtml(word.korean)}</div>
+        <div class="word-stats">
+          시험 ${word.testedCount}회 · 정답 ${word.correctCount}회
+        </div>
+      </div>
+      <div class="word-actions">
+        <button data-action="edit" data-id="${escapeHtml(word.id)}">수정</button>
+        <button data-action="delete" data-id="${escapeHtml(word.id)}">삭제</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function updateStats() {
+  const tested = words.reduce((sum, word) => sum + word.testedCount, 0);
+  const correct = words.reduce((sum, word) => sum + word.correctCount, 0);
+  const accuracy = tested ? Math.round(correct / tested * 100) : 0;
+
+  $("totalStat").textContent = words.length;
+  $("testedStat").textContent = tested;
+  $("accuracyStat").textContent = accuracy + "%";
+}
+
+// 탭 전환
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
+
+    button.classList.add("active");
+    $(button.dataset.tab).classList.add("active");
+  });
+});
+
+// 단어 추가 및 수정
+function resetForm() {
+  editingId = null;
+  $("englishInput").value = "";
+  $("koreanInput").value = "";
+  $("formTitle").textContent = "새 단어 추가";
+  $("saveWordBtn").textContent = "단어 추가하기";
+  $("cancelEditBtn").style.display = "none";
+}
+
+$("saveWordBtn").addEventListener("click", () => {
+  const english = $("englishInput").value.trim();
+  const korean = $("koreanInput").value.trim();
+
+  if (!english || !korean) {
+    alert("영어 단어와 한국어 뜻을 모두 입력해 줘.");
+    return;
+  }
+
+  const duplicate = words.find(word =>
+    word.english.toLowerCase() === english.toLowerCase() &&
+    word.id !== editingId
+  );
+
+  if (duplicate) {
+    alert("이미 등록된 단어야.");
+    return;
+  }
+
+  if (editingId) {
+    const target = words.find(word => word.id === editingId);
+    if (target) {
+      target.english = english;
+      target.korean = korean;
     }
+  } else {
+    words.unshift(normalizeWord({
+      english,
+      korean,
+      testedCount: 0,
+      correctCount: 0
+    }));
+  }
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      try { await initDB(); } catch(err) { showToast(err); }
-      loadProjectsFromLocalStorage();
-      renderHomeProjects();
+  saveWords();
+  resetForm();
+});
 
-      document.querySelectorAll('.mode-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-          e.target.classList.add('active');
-          activeCameraMode = e.target.getAttribute('data-mode');
-        });
-      });
-    });
+$("cancelEditBtn").addEventListener("click", resetForm);
 
-    function loadProjectsFromLocalStorage() {
-      const saved = localStorage.getItem('minivlog_projects');
-      if (saved) {
-        try { projects = JSON.parse(saved); } catch(e) { projects = []; }
-      } else { projects = []; }
-      
-      // Migration / Default safety checks
-      projects.forEach(p => {
-        if (!p.videoOrder) p.videoOrder = [];
-        if (!p.videoMeta) p.videoMeta = {};
-        if (!p.settings) {
-          p.settings = {
-            titleUse: false, titleText: '', titleDuration: 3, titleBgVideoId: 'solid',
-            showTimestamp: true, timestampPos: 'top-left',
-            subSize: 42, subColor: '#ffffff', subPosition: 'bottom', subShadow: true, subBgUse: true
-          };
-        } else {
-          if (p.settings.showTimestamp === undefined) p.settings.showTimestamp = true;
-          if (!p.settings.subSize) p.settings.subSize = 42;
-          if (!p.settings.subColor) p.settings.subColor = '#ffffff';
-          if (!p.settings.subPosition) p.settings.subPosition = 'bottom';
-          if (p.settings.subShadow === undefined) p.settings.subShadow = true;
-          if (p.settings.subBgUse === undefined) p.settings.subBgUse = true;
-        }
-      });
-    }
+$("wordList").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
 
-    function saveProjectsToLocalStorage() {
-      localStorage.setItem('minivlog_projects', JSON.stringify(projects));
-    }
+  const id = button.dataset.id;
+  const word = words.find(item => item.id === id);
+  if (!word) return;
 
-    function getCurrentProject() {
-      return projects.find(p => p.id === currentProjectId);
-    }
+  if (button.dataset.action === "edit") {
+    editingId = id;
+    $("englishInput").value = word.english;
+    $("koreanInput").value = word.korean;
+    $("formTitle").textContent = "단어 수정";
+    $("saveWordBtn").textContent = "수정 완료";
+    $("cancelEditBtn").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
-    function navigate(viewName) {
-      if (viewName !== 'camera' && viewName !== 'preview') {
-        stopCameraStream();
-      }
-      document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
-      const target = document.getElementById(`view-${viewName}`);
-      if (target) target.classList.add('active');
+  if (button.dataset.action === "delete") {
+    if (!confirm(`"${word.english}" 단어를 삭제할까?`)) return;
+    words = words.filter(item => item.id !== id);
+    saveWords();
+  }
+});
 
-      if (viewName === 'editor' && currentProjectId) {
-        loadEditorSettings();
-      }
-      if (viewName === 'settings') {
-        loadStorageInfo();
-      }
-    }
+// CSV 파서: 쉼표, 따옴표, 줄바꿈 처리
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, "");
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.innerText = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
-    }
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let inQuotes = false;
 
-    function closeModal(modalId) {
-      document.getElementById(modalId).classList.remove('active');
-    }
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const next = text[i + 1];
 
-    /* --- Project Management --- */
-    function renderHomeProjects() {
-      const grid = document.getElementById('project-grid');
-      grid.innerHTML = '';
-      if (projects.length === 0) {
-        grid.innerHTML = `<div class="empty-state">생성된 프로젝트가 없습니다.<br>새 프로젝트를 만들어 시작하세요.</div>`;
-        return;
-      }
-      const sorted = [...projects].sort((a, b) => b.lastModified - a.lastModified);
-      sorted.forEach(async p => {
-        const card = document.createElement('div');
-        card.className = 'project-card';
-        card.onclick = () => openProject(p.id);
-        const timeStr = new Date(p.lastModified).toLocaleDateString();
-        
-        let thumbHtml = `<span>🎬 썸네일</span>`;
-        if (p.videoOrder && p.videoOrder.length > 0) {
-          try {
-            const vids = await getVideosOfProject(p.id);
-            const firstVid = vids.find(v => v.id === p.videoOrder[0]);
-            if (firstVid && firstVid.blob) {
-              const url = URL.createObjectURL(firstVid.blob);
-              thumbHtml = `<video src="${url}" muted preload="metadata"></video>`;
-            }
-          } catch(e) {}
-        }
-
-        card.innerHTML = `
-          <div class="project-thumb">${thumbHtml}</div>
-          <div class="project-info">
-            <div class="project-name">${escapeHtml(p.name)}</div>
-            <div class="project-meta">
-              <span>영상 ${p.videoOrder ? p.videoOrder.length : 0}개</span>
-              <span>${timeStr}</span>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function openCreateProjectModal() {
-      projectModalMode = 'create';
-      document.getElementById('modal-project-title').innerText = "새 프로젝트 만들기";
-      document.getElementById('modal-project-input').value = "";
-      document.getElementById('modal-project').classList.add('active');
-      setTimeout(() => document.getElementById('modal-project-input').focus(), 100);
-    }
-
-    function openEditProjectModal() {
-      projectModalMode = 'edit';
-      const p = getCurrentProject();
-      if (!p) return;
-      document.getElementById('modal-project-title').innerText = "프로젝트 이름 변경";
-      document.getElementById('modal-project-input').value = p.name;
-      document.getElementById('modal-project').classList.add('active');
-      setTimeout(() => document.getElementById('modal-project-input').focus(), 100);
-    }
-
-    function submitProjectModal() {
-      const val = document.getElementById('modal-project-input').value.trim();
-      if (!val) { showToast("이름을 입력해주세요."); return; }
-
-      if (projectModalMode === 'create') {
-        const newProj = {
-          id: 'proj_' + Date.now(),
-          name: val,
-          createdAt: Date.now(),
-          lastModified: Date.now(),
-          videoOrder: [],
-          videoMeta: {},
-          settings: {
-            titleUse: false, titleText: '', titleDuration: 3, titleBgVideoId: 'solid',
-            showTimestamp: true, timestampPos: 'top-left',
-            subSize: 42, subColor: '#ffffff', subPosition: 'bottom', subShadow: true, subBgUse: true
-          }
-        };
-        projects.push(newProj);
-        saveProjectsToLocalStorage();
-        closeModal('modal-project');
-        renderHomeProjects();
-        openProject(newProj.id);
+    if (char === '"') {
+      if (inQuotes && next === '"') {
+        cell += '"';
+        i++;
       } else {
-        const p = getCurrentProject();
-        if (p) {
-          p.name = val;
-          p.lastModified = Date.now();
-          saveProjectsToLocalStorage();
-          document.getElementById('current-project-title').innerText = val;
-          renderHomeProjects();
-        }
-        closeModal('modal-project');
+        inQuotes = !inQuotes;
       }
+    } else if (char === "," && !inQuotes) {
+      row.push(cell);
+      cell = "";
+    } else if ((char === "\n" || char === "\r") && !inQuotes) {
+      if (char === "\r" && next === "\n") i++;
+      row.push(cell);
+      if (row.some(value => value.trim() !== "")) rows.push(row);
+      row = [];
+      cell = "";
+    } else {
+      cell += char;
+    }
+  }
+
+  row.push(cell);
+  if (row.some(value => value.trim() !== "")) rows.push(row);
+
+  return rows;
+}
+
+function findColumn(headers, names) {
+  return headers.findIndex(header =>
+    names.includes(String(header).trim().toLowerCase())
+  );
+}
+
+// CSV 가져오기
+$("csvFile").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const notice = $("importNotice");
+
+  try {
+    const text = await file.text();
+    const rows = parseCSV(text);
+
+    if (!rows.length) {
+      throw new Error("CSV 파일에 데이터가 없어.");
     }
 
-    function confirmDeleteProject() {
-      document.getElementById('modal-delete').classList.add('active');
+    const headers = rows[0].map(value => value.trim().toLowerCase());
+
+    const englishAliases = ["english", "eng", "word", "영어", "단어"];
+    const koreanAliases = ["korean", "kor", "meaning", "뜻", "한글 뜻"];
+    const testedAliases = ["testedcount", "tested_count", "tested", "시험횟수"];
+    const correctAliases = ["correctcount", "correct_count", "correct", "정답횟수"];
+
+    let englishIndex = findColumn(headers, englishAliases);
+    let koreanIndex = findColumn(headers, koreanAliases);
+    let testedIndex = findColumn(headers, testedAliases);
+    let correctIndex = findColumn(headers, correctAliases);
+
+    let startIndex = 1;
+
+    // 헤더가 없는 CSV라면 첫 번째 열은 영어, 두 번째 열은 한국어로 처리
+    if (englishIndex === -1 || koreanIndex === -1) {
+      englishIndex = 0;
+      koreanIndex = 1;
+      testedIndex = 2;
+      correctIndex = 3;
+      startIndex = 0;
     }
 
-    async function executeDeleteProject() {
-      closeModal('modal-delete');
-      if (!currentProjectId) return;
-      try { await deleteVideosOfProject(currentProjectId); } catch(e) {}
-      projects = projects.filter(p => p.id !== currentProjectId);
-      saveProjectsToLocalStorage();
-      currentProjectId = null;
-      renderHomeProjects();
-      navigate('home');
-      showToast("프로젝트가 삭제되었습니다.");
-    }
+    const existing = new Set(
+      words.map(word => word.english.trim().toLowerCase())
+    );
 
-    async function openProject(id) {
-      currentProjectId = id;
-      const p = getCurrentProject();
-      if (!p) return;
-      document.getElementById('current-project-title').innerText = p.name;
-      navigate('project');
-      await renderProjectVideos(id);
-    }
+    const imported = [];
+    let duplicateCount = 0;
+    let invalidCount = 0;
 
-    function openShootProjectSelector() {
-      if (projects.length === 0) { openCreateProjectModal(); return; }
-      const listEl = document.getElementById('shoot-selector-list');
-      listEl.innerHTML = '';
-      projects.forEach(p => {
-        const btn = document.createElement('button');
-        btn.className = 'btn-secondary';
-        btn.style.textAlign = 'left';
-        btn.style.background = 'var(--card-bg)';
-        btn.style.color = 'var(--text-color)';
-        btn.style.border = '1px solid var(--border-color)';
-        btn.innerHTML = `<strong>${escapeHtml(p.name)}</strong>`;
-        btn.onclick = () => {
-          closeModal('modal-shoot-selector');
-          currentProjectId = p.id;
-          startCamera();
-        };
-        listEl.appendChild(btn);
-      });
-      document.getElementById('modal-shoot-selector').classList.add('active');
-    }
+    for (let i = startIndex; i < rows.length; i++) {
+      const row = rows[i];
 
-    function openCreateProjectModalFromSelector() {
-      closeModal('modal-shoot-selector');
-      openCreateProjectModal();
-    }
+      const english = String(row[englishIndex] || "").trim();
+      const korean = String(row[koreanIndex] || "").trim();
 
-    function startShootingCurrentProject() {
-      if (!currentProjectId) { openShootProjectSelector(); return; }
-      startCamera();
-    }
-
-    /* --- Camera & Recording --- */
-    async function startCamera() {
-      navigate('camera');
-      recordedChunks = [];
-      recordSeconds = 0;
-      const timerEl = document.getElementById('rec-timer');
-      timerEl.innerText = "00:00";
-      timerEl.classList.remove('show');
-
-      try {
-        const constraints = { audio: true, video: { facingMode: currentFacingMode, width: { ideal: 1080 }, height: { ideal: 1920 } } };
-        mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
-        document.getElementById('camera-preview').srcObject = mediaStream;
-      } catch (err) {
-        showToast("카메라 권한을 확인해주세요.");
-        navigate('home');
-      }
-    }
-
-    function stopCameraStream() {
-      if (mediaStream) {
-        mediaStream.getTracks().forEach(t => t.stop());
-        mediaStream = null;
-      }
-      if (recordTimerInterval) { clearInterval(recordTimerInterval); recordTimerInterval = null; }
-    }
-
-    function closeCamera() {
-      stopCameraStream();
-      if (currentProjectId) navigate('project'); else navigate('home');
-    }
-
-    async function switchCamera() {
-      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
-      stopCameraStream();
-      try {
-        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { facingMode: currentFacingMode } });
-        document.getElementById('camera-preview').srcObject = mediaStream;
-      } catch (e) { showToast("카메라 전환 실패"); }
-    }
-
-    function toggleRecording() {
-      if (!mediaRecorder || mediaRecorder.state === 'inactive') {
-        startRecording();
-      } else {
-        stopRecording();
-      }
-    }
-
-    function startRecording() {
-      recordedChunks = [];
-      pendingRecordedStartTime = Date.now();
-      try {
-        let options = { mimeType: 'video/webm;codecs=vp9,opus' };
-        if (!MediaRecorder.isTypeSupported(options.mimeType)) options = { mimeType: 'video/webm' };
-
-        mediaRecorder = new MediaRecorder(mediaStream, options);
-        mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'video/webm' });
-          pendingRecordedBlob = blob;
-          recordedBlobUrl = URL.createObjectURL(blob);
-          stopCameraStream();
-          document.getElementById('preview-video-player').src = recordedBlobUrl;
-          navigate('preview');
-        };
-
-        mediaRecorder.start();
-        document.getElementById('shutter-btn').classList.add('recording');
-        recordSeconds = 0;
-        const timerEl = document.getElementById('rec-timer');
-        timerEl.classList.add('show');
-        timerEl.innerText = "00:00";
-
-        recordTimerInterval = setInterval(() => {
-          recordSeconds++;
-          let min = Math.floor(recordSeconds / 60).toString().padStart(2, '0');
-          let sec = (recordSeconds % 60).toString().padStart(2, '0');
-          timerEl.innerText = `${min}:${sec}`;
-
-          if (activeCameraMode !== 'free' && recordSeconds >= parseInt(activeCameraMode)) stopRecording();
-          if (activeCameraMode === 'free' && recordSeconds >= 60) stopRecording();
-        }, 1000);
-      } catch (e) { showToast("녹화 시작 오류"); }
-    }
-
-    function stopRecording() {
-      if (mediaRecorder && mediaRecorder.state === 'recording') {
-        mediaRecorder.stop();
-        document.getElementById('shutter-btn').classList.remove('recording');
-        if (recordTimerInterval) { clearInterval(recordTimerInterval); recordTimerInterval = null; }
-      }
-    }
-
-    function retakeVideo() {
-      pendingRecordedBlob = null;
-      pendingRecordedStartTime = null;
-      if (recordedBlobUrl) URL.revokeObjectURL(recordedBlobUrl);
-      startCamera();
-    }
-
-    /* --- IndexedDB & Video Management --- */
-    function saveVideoToDB(projectId, blob, startTime) {
-      return new Promise((resolve, reject) => {
-        if (!db) return reject("DB 연결 안됨");
-        const transaction = db.transaction(['videos'], 'readwrite');
-        const store = transaction.objectStore('videos');
-        const videoId = 'vid_' + Date.now();
-        const record = { id: videoId, projectId, blob, createdAt: startTime || Date.now() };
-        store.add(record).onsuccess = () => resolve(videoId);
-        store.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    function getVideosOfProject(projectId) {
-      return new Promise((resolve) => {
-        if (!db) return resolve([]);
-        const store = db.transaction(['videos'], 'readonly').objectStore('videos');
-        store.index('projectId').getAll(projectId).onsuccess = (e) => resolve(e.target.result || []);
-      });
-    }
-
-    function deleteVideoFromDB(videoId) {
-      return new Promise((resolve) => {
-        const store = db.transaction(['videos'], 'readwrite').objectStore('videos');
-        store.delete(videoId).onsuccess = () => resolve();
-      });
-    }
-
-    function deleteVideosOfProject(projectId) {
-      return new Promise(async (resolve) => {
-        const vids = await getVideosOfProject(projectId);
-        const store = db.transaction(['videos'], 'readwrite').objectStore('videos');
-        vids.forEach(v => store.delete(v.id));
-        resolve();
-      });
-    }
-
-    async function renderProjectVideos(projectId) {
-      const grid = document.getElementById('video-grid');
-      grid.innerHTML = '';
-      const vids = await getVideosOfProject(projectId);
-      const p = getCurrentProject();
-      if (!p) return;
-
-      if (!p.videoOrder) p.videoOrder = [];
-      vids.forEach(v => {
-        if (!p.videoOrder.includes(v.id)) p.videoOrder.push(v.id);
-        if (!p.videoMeta[v.id]) {
-          p.videoMeta[v.id] = { subtitle: '', audioMuted: false, createdAt: v.createdAt || Date.now() };
-        } else if (!p.videoMeta[v.id].createdAt) {
-          p.videoMeta[v.id].createdAt = v.createdAt || Date.now();
-        }
-      });
-      p.videoOrder = p.videoOrder.filter(id => vids.some(v => v.id === id));
-      saveProjectsToLocalStorage();
-
-      if (p.videoOrder.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:span 2;">저장된 영상이 없습니다.</div>`;
-        return;
+      if (!english || !korean) {
+        invalidCount++;
+        continue;
       }
 
-      p.videoOrder.forEach((vidId, idx) => {
-        const v = vids.find(item => item.id === vidId);
-        if (!v) return;
-        const card = document.createElement('div');
-        card.className = 'video-item-card';
-        const blobUrl = URL.createObjectURL(v.blob);
-        const meta = p.videoMeta[vidId] || {};
-        const timeStr = new Date(meta.createdAt || v.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+      const key = english.toLowerCase();
 
-        card.innerHTML = `
-          <div class="video-thumb-box" onclick="playVideo('${v.id}')">
-            <video src="${blobUrl}" preload="metadata"></video>
-          </div>
-          <div class="video-item-info">
-            <div class="video-item-row">
-              <span class="video-item-title">#${idx + 1} (${timeStr})</span>
-              <button class="mini-btn danger" onclick="removeVideo('${v.id}')">삭제</button>
-            </div>
-            <div class="video-item-row">
-              <div class="video-item-btns">
-                <button class="mini-btn" onclick="moveVideoOrder('${v.id}', -1)">▲ 위로</button>
-                <button class="mini-btn" onclick="moveVideoOrder('${v.id}', 1)">▼ 아래로</button>
-              </div>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    async function saveVideoAction(continueShooting) {
-      if (!pendingRecordedBlob || !currentProjectId) return;
-      try {
-        const startTime = pendingRecordedStartTime || Date.now();
-        const vidId = await saveVideoToDB(currentProjectId, pendingRecordedBlob, startTime);
-        const p = getCurrentProject();
-        if (p) {
-          if (!p.videoOrder) p.videoOrder = [];
-          p.videoOrder.push(vidId);
-          if (!p.videoMeta) p.videoMeta = {};
-          p.videoMeta[vidId] = { subtitle: '', audioMuted: false, createdAt: startTime };
-          p.lastModified = Date.now();
-          saveProjectsToLocalStorage();
-        }
-        showToast("영상이 저장되었습니다.");
-        pendingRecordedBlob = null;
-        pendingRecordedStartTime = null;
-        if (continueShooting) startCamera(); else openProject(currentProjectId);
-      } catch (e) { showToast("저장 실패"); }
-    }
-
-    function saveVideoAndReturnProject() { saveVideoAction(false); }
-
-    async function removeVideo(videoId) {
-      if (!confirm("정말 이 영상을 삭제하시겠습니까?")) return;
-      await deleteVideoFromDB(videoId);
-      const p = getCurrentProject();
-      if (p) {
-        p.videoOrder = p.videoOrder.filter(id => id !== videoId);
-        delete p.videoMeta[videoId];
-        p.lastModified = Date.now();
-        saveProjectsToLocalStorage();
-      }
-      showToast("영상이 삭제되었습니다.");
-      await renderProjectVideos(currentProjectId);
-      renderHomeProjects();
-    }
-
-    async function moveVideoOrder(videoId, direction) {
-      const p = getCurrentProject();
-      if (!p) return;
-      const idx = p.videoOrder.indexOf(videoId);
-      if (idx < 0) return;
-      const targetIdx = idx + direction;
-      if (targetIdx < 0 || targetIdx >= p.videoOrder.length) return;
-
-      const temp = p.videoOrder[idx];
-      p.videoOrder[idx] = p.videoOrder[targetIdx];
-      p.videoOrder[targetIdx] = temp;
-      saveProjectsToLocalStorage();
-      await renderProjectVideos(currentProjectId);
-    }
-
-    async function playVideo(videoId) {
-      const store = db.transaction(['videos'], 'readonly').objectStore('videos');
-      store.get(videoId).onsuccess = (e) => {
-        const v = e.target.result;
-        if (v) {
-          document.getElementById('active-video-player').src = URL.createObjectURL(v.blob);
-          navigate('player');
-        }
-      };
-    }
-
-    /* --- Editor Settings & UI --- */
-    function toggleAccordion(header) {
-      header.parentElement.classList.toggle('open');
-    }
-
-    async function loadEditorSettings() {
-      const p = getCurrentProject();
-      if (!p) return;
-
-      if (!p.settings) {
-        p.settings = {
-          titleUse: false, titleText: '', titleDuration: 3, titleBgVideoId: 'solid',
-          showTimestamp: true, timestampPos: 'top-left',
-          subSize: 42, subColor: '#ffffff', subPosition: 'bottom', subShadow: true, subBgUse: true
-        };
+      if (existing.has(key)) {
+        duplicateCount++;
+        continue;
       }
 
-      document.getElementById('setting-title-use').checked = !!p.settings.titleUse;
-      document.getElementById('setting-title-text').value = p.settings.titleText || '';
-      document.getElementById('setting-title-duration').value = p.settings.titleDuration || 3;
-      document.getElementById('setting-show-timestamp').checked = p.settings.showTimestamp !== false;
-      document.getElementById('setting-timestamp-pos').value = p.settings.timestampPos || 'top-left';
-      document.getElementById('setting-sub-size').value = p.settings.subSize || 42;
-      document.getElementById('setting-sub-color').value = p.settings.subColor || '#ffffff';
-      document.getElementById('setting-sub-position').value = p.settings.subPosition || 'bottom';
-      document.getElementById('setting-sub-shadow').checked = p.settings.subShadow !== false;
-      document.getElementById('setting-sub-bguse').checked = p.settings.subBgUse !== false;
+      existing.add(key);
 
-      // Populate title background options
-      const bgSelect = document.getElementById('setting-title-bg-select');
-      bgSelect.innerHTML = `<option value="solid">단색 배경 (검정)</option>`;
-      
-      const vids = await getVideosOfProject(currentProjectId);
-      vids.forEach((v, idx) => {
-        const opt = document.createElement('option');
-        opt.value = v.id;
-        opt.innerText = `#${idx+1} 영상 배경`;
-        if (p.settings.titleBgVideoId === v.id) opt.selected = true;
-        bgSelect.appendChild(opt);
-      });
-
-      if (!p.videoOrder) p.videoOrder = vids.map(v => v.id);
-
-      // Render order, subtitles, audio lists
-      const orderList = document.getElementById('editor-video-order-list');
-      const subList = document.getElementById('editor-subtitles-list');
-      const audioList = document.getElementById('editor-audio-list');
-
-      orderList.innerHTML = '';
-      subList.innerHTML = '';
-      audioList.innerHTML = '';
-
-      if (p.videoOrder.length === 0) {
-        orderList.innerHTML = `<span style="color:var(--sub-text);">영상이 없습니다.</span>`;
-        subList.innerHTML = `<span style="color:var(--sub-text);">영상이 없습니다.</span>`;
-        audioList.innerHTML = `<span style="color:var(--sub-text);">영상이 없습니다.</span>`;
-        return;
-      }
-
-      p.videoOrder.forEach((vidId, idx) => {
-        const v = vids.find(item => item.id === vidId);
-        if (!v) return;
-        if (!p.videoMeta[vidId]) p.videoMeta[vidId] = { subtitle: '', audioMuted: false, createdAt: v.createdAt || Date.now() };
-        const meta = p.videoMeta[vidId];
-
-        // 1. Order item
-        const ordDiv = document.createElement('div');
-        ordDiv.className = 'video-item-row';
-        ordDiv.innerHTML = `
-          <span>#${idx+1} 영상</span>
-          <div class="video-item-btns">
-            <button class="mini-btn" onclick="moveVideoOrderEditor('${vidId}', -1)">▲</button>
-            <button class="mini-btn" onclick="moveVideoOrderEditor('${vidId}', 1)">▼</button>
-          </div>
-        `;
-        orderList.appendChild(ordDiv);
-
-        // 4. Subtitle item
-        const subDiv = document.createElement('div');
-        subDiv.className = 'form-group';
-        subDiv.innerHTML = `
-          <label>#${idx+1} 자막 내용 (비워두면 출력 안함)</label>
-          <input type="text" class="form-input sub-input" data-id="${vidId}" value="${escapeHtml(meta.subtitle || '')}" placeholder="자막 입력" oninput="saveMetaInput()">
-        `;
-        subList.appendChild(subDiv);
-
-        // 6. Audio item
-        const audDiv = document.createElement('div');
-        audDiv.className = 'video-item-row';
-        audDiv.innerHTML = `
-          <span>#${idx+1} 원본 소리 켜기</span>
-          <input type="checkbox" data-id="${vidId}" class="audio-check" ${!meta.audioMuted ? 'checked' : ''} onchange="saveMetaInput()">
-        `;
-        audioList.appendChild(audDiv);
-      });
+      imported.push(normalizeWord({
+        english,
+        korean,
+        testedCount: row[testedIndex] || 0,
+        correctCount: row[correctIndex] || 0
+      }));
     }
 
-    async function moveVideoOrderEditor(vidId, dir) {
-      await moveVideoOrder(vidId, dir);
-      loadEditorSettings();
+    if (!imported.length) {
+      showNotice(
+        notice,
+        `추가된 단어가 없어. 중복 ${duplicateCount}개, 형식 오류 ${invalidCount}개.`,
+        "success"
+      );
+    } else {
+      words = [...imported, ...words];
+      saveWords();
+
+      showNotice(
+        notice,
+        `${imported.length}개 추가 완료! 중복 ${duplicateCount}개 건너뜀, 형식 오류 ${invalidCount}개.`,
+        "success"
+      );
     }
 
-    function saveProjectSettings() {
-      const p = getCurrentProject();
-      if (!p) return;
-      p.settings.titleUse = document.getElementById('setting-title-use').checked;
-      p.settings.titleText = document.getElementById('setting-title-text').value;
-      p.settings.titleDuration = parseInt(document.getElementById('setting-title-duration').value) || 3;
-      p.settings.titleBgVideoId = document.getElementById('setting-title-bg-select').value;
-      p.settings.showTimestamp = document.getElementById('setting-show-timestamp').checked;
-      p.settings.timestampPos = document.getElementById('setting-timestamp-pos').value;
-      p.settings.subSize = parseInt(document.getElementById('setting-sub-size').value) || 42;
-      p.settings.subColor = document.getElementById('setting-sub-color').value;
-      p.settings.subPosition = document.getElementById('setting-sub-position').value;
-      p.settings.subShadow = document.getElementById('setting-sub-shadow').checked;
-      p.settings.subBgUse = document.getElementById('setting-sub-bguse').checked;
-      saveProjectsToLocalStorage();
+  } catch (error) {
+    showNotice(notice, "가져오기에 실패했어: " + error.message, "error");
+  }
+
+  event.target.value = "";
+});
+
+// CSV 내보내기
+function csvEscape(value) {
+  const text = String(value ?? "");
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
+$("exportBtn").addEventListener("click", () => {
+  const header = ["english", "korean", "testedCount", "correctCount"];
+
+  const rows = [
+    header,
+    ...words.map(word => [
+      word.english,
+      word.korean,
+      word.testedCount,
+      word.correctCount
+    ])
+  ];
+
+  const csv = "\uFEFF" + rows
+    .map(row => row.map(csvEscape).join(","))
+    .join("\r\n");
+
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "my-vocabulary.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
+});
+
+// 사전 자동 검색
+function parseDictionaryRows(text) {
+  const rows = parseCSV(text);
+  if (!rows.length) return [];
+
+  const headers = rows[0].map(value => value.trim().toLowerCase());
+
+  let englishIndex = findColumn(headers, ["eng", "english", "word"]);
+  let koreanIndex = findColumn(headers, ["kor", "korean", "meaning"]);
+
+  if (englishIndex === -1) englishIndex = 0;
+  if (koreanIndex === -1) koreanIndex = 1;
+
+  return rows.slice(1)
+    .map(row => ({
+      english: String(row[englishIndex] || "").trim(),
+      korean: String(row[koreanIndex] || "").trim()
+    }))
+    .filter(item => item.english && item.korean);
+}
+
+async function loadDictionary() {
+  try {
+    const response = await fetch(DICTIONARY_CSV_URL);
+    if (!response.ok) throw new Error("사전 불러오기 실패");
+
+    const text = await response.text();
+    dictionary = parseDictionaryRows(text);
+  } catch (error) {
+    console.warn("사전 자동 검색을 불러오지 못했어.", error);
+  }
+}
+
+$("englishInput").addEventListener("input", () => {
+  const query = $("englishInput").value.trim().toLowerCase();
+  const box = $("suggestions");
+
+  box.innerHTML = "";
+
+  if (query.length < 2 || !dictionary.length) {
+    box.style.display = "none";
+    return;
+  }
+
+  const matches = dictionary
+    .filter(item => item.english.toLowerCase().startsWith(query))
+    .slice(0, 8);
+
+  if (!matches.length) {
+    box.style.display = "none";
+    return;
+  }
+
+  box.innerHTML = matches.map(item => `
+    <div class="suggestion"
+      data-english="${escapeHtml(item.english)}"
+      data-korean="${escapeHtml(item.korean)}">
+      <strong>${escapeHtml(item.english)}</strong>
+      <span style="color:#8b909b;"> — ${escapeHtml(item.korean)}</span>
+    </div>
+  `).join("");
+
+  box.style.display = "block";
+});
+
+$("suggestions").addEventListener("click", event => {
+  const item = event.target.closest(".suggestion");
+  if (!item) return;
+
+  $("englishInput").value = item.dataset.english;
+  $("koreanInput").value = item.dataset.korean;
+  $("suggestions").style.display = "none";
+});
+
+document.addEventListener("click", event => {
+  if (!event.target.closest("#englishInput") &&
+      !event.target.closest("#suggestions")) {
+    $("suggestions").style.display = "none";
+  }
+});
+
+// 초성 힌트
+const CHOSUNG = [
+  "ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ",
+  "ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"
+];
+
+function getInitials(text) {
+  return [...text].map(char => {
+    const code = char.charCodeAt(0) - 44032;
+    if (code < 0 || code > 11171) return char;
+    return CHOSUNG[Math.floor(code / 588)];
+  }).join("");
+}
+
+// 시험
+function shuffle(array) {
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+function startQuiz() {
+  if (!words.length) {
+    alert("먼저 단어를 등록해 줘.");
+    return;
+  }
+
+  quizWords = shuffle(words);
+  quizIndex = 0;
+  quizCorrect = 0;
+
+  $("quizStart").style.display = "none";
+  $("quizFinished").style.display = "none";
+  $("quizPlaying").style.display = "block";
+
+  showQuestion();
+}
+
+function showQuestion() {
+  if (quizIndex >= quizWords.length) {
+    finishQuiz();
+    return;
+  }
+
+  currentAnswered = false;
+
+  const word = quizWords[quizIndex];
+
+  $("quizNumber").textContent = `${quizIndex + 1} / ${quizWords.length}`;
+  $("quizWord").textContent = word.english;
+  $("quizHint").textContent = "";
+  $("quizInput").value = "";
+  $("quizInput").disabled = false;
+
+  $("answerFeedback").className = "notice";
+  $("answerFeedback").textContent = "";
+
+  $("checkBtn").style.display = "block";
+  $("hintBtn").style.display = "block";
+  $("nextBtn").style.display = "none";
+
+  $("quizInput").focus();
+}
+
+$("startQuizBtn").addEventListener("click", startQuiz);
+$("restartQuizBtn").addEventListener("click", startQuiz);
+
+$("hintBtn").addEventListener("click", () => {
+  const word = quizWords[quizIndex];
+  $("quizHint").textContent = getInitials(word.korean);
+});
+
+function checkAnswer() {
+  if (currentAnswered) return;
+
+  const input = $("quizInput").value.trim();
+  if (!input) {
+    alert("뜻을 입력해 줘.");
+    return;
+  }
+
+  const word = quizWords[quizIndex];
+  const correct = input.replace(/\s/g, "") === word.korean.replace(/\s/g, "");
+
+  word.testedCount++;
+
+  if (correct) {
+    word.correctCount++;
+    quizCorrect++;
+    showNotice($("answerFeedback"), "정답이야!", "success");
+  } else {
+    showNotice(
+      $("answerFeedback"),
+      `아쉬워! 정답은 "${word.korean}"이야.`,
+      "error"
+    );
+  }
+
+  currentAnswered = true;
+  $("quizInput").disabled = true;
+  $("checkBtn").style.display = "none";
+  $("hintBtn").style.display = "none";
+  $("nextBtn").style.display = "block";
+
+  saveWords();
+}
+
+$("checkBtn").addEventListener("click", checkAnswer);
+
+$("quizInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    if (currentAnswered) {
+      $("nextBtn").click();
+    } else {
+      checkAnswer();
     }
+  }
+});
 
-    function saveMetaInput() {
-      const p = getCurrentProject();
-      if (!p) return;
-      document.querySelectorAll('.sub-input').forEach(input => {
-        const id = input.getAttribute('data-id');
-        if (p.videoMeta[id]) p.videoMeta[id].subtitle = input.value;
-      });
-      document.querySelectorAll('.audio-check').forEach(chk => {
-        const id = chk.getAttribute('data-id');
-        if (p.videoMeta[id]) p.videoMeta[id].audioMuted = !chk.checked;
-      });
-      saveProjectsToLocalStorage();
-    }
+$("nextBtn").addEventListener("click", () => {
+  quizIndex++;
+  showQuestion();
+});
 
-    /* --- Storage Management Screen --- */
-    async function loadStorageInfo() {
-      const usageBox = document.getElementById('storage-usage-box');
-      const listContainer = document.getElementById('storage-project-list');
-      listContainer.innerHTML = '';
+function finishQuiz() {
+  $("quizPlaying").style.display = "none";
+  $("quizFinished").style.display = "block";
 
-      if (navigator.storage && navigator.storage.estimate) {
-        try {
-          const est = await navigator.storage.estimate();
-          const usageMB = (est.usage / (1024 * 1024)).toFixed(2);
-          const quotaMB = (est.quota / (1024 * 1024)).toFixed(0);
-          usageBox.innerHTML = `사용 중: <strong>${usageMB} MB</strong> / 전체 할당: ${quotaMB} MB`;
-        } catch(e) {
-          usageBox.innerHTML = `저장 공간 추정치를 불러올 수 없습니다.`;
-        }
-      } else {
-        usageBox.innerHTML = `브라우저가 저장 공간 조회 API를 지원하지 않습니다.`;
-      }
+  const accuracy = Math.round(quizCorrect / quizWords.length * 100);
 
-      if (projects.length === 0) {
-        listContainer.innerHTML = `<span style="font-size:13px; color:var(--sub-text);">생성된 프로젝트가 없습니다.</span>`;
-        return;
-      }
+  $("finalScore").textContent =
+    `${quizCorrect} / ${quizWords.length}`;
 
-      for (const p of projects) {
-        const vids = await getVideosOfProject(p.id);
-        const projDiv = document.createElement('div');
-        projDiv.style.background = 'var(--card-bg)';
-        projDiv.style.border = '1px solid var(--border-color)';
-        projDiv.style.borderRadius = '8px';
-        projDiv.style.padding = '12px';
-        projDiv.style.display = 'flex';
-        projDiv.style.flexDirection = 'column';
-        projDiv.style.gap = '8px';
+  $("finalMessage").textContent =
+    `정답률 ${accuracy}% · 수고했어!`;
+}
 
-        let vidsHtml = vids.length === 0 ? `<div style="font-size:12px; color:var(--sub-text);">저장된 영상 없음</div>` : '';
-        vids.forEach((v, idx) => {
-          const timeStr = new Date(v.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-          vidsHtml += `
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; padding:4px 0; border-top:1px solid var(--border-color);">
-              <span>#${idx+1} (${timeStr})</span>
-              <button class="mini-btn danger" onclick="deleteVideoFromStorage('${v.id}', '${p.id}')">개별 삭제</button>
-            </div>
-          `;
-        });
-
-        projDiv.innerHTML = `
-          <div style="font-weight:600; font-size:14px; display:flex; justify-content:space-between;">
-            <span>${escapeHtml(p.name)}</span>
-            <span style="font-size:12px; color:var(--sub-text);">영상 ${vids.length}개</span>
-          </div>
-          ${vidsHtml}
-        `;
-        listContainer.appendChild(projDiv);
-      }
-    }
-
-    async function deleteVideoFromStorage(videoId, projId) {
-      if (!confirm("이 영상을 정말 삭제하시겠습니까?")) return;
-      await deleteVideoFromDB(videoId);
-      const p = projects.find(item => item.id === projId);
-      if (p) {
-        if (p.videoOrder) p.videoOrder = p.videoOrder.filter(id => id !== videoId);
-        if (p.videoMeta) delete p.videoMeta[videoId];
-        p.lastModified = Date.now();
-        saveProjectsToLocalStorage();
-      }
-      showToast("영상이 삭제되었습니다.");
-      loadStorageInfo();
-      renderHomeProjects();
-    }
-
-    /* --- Client-Side Video Stitching & Export --- */
-    async function startStitchingAndExport() {
-      const p = getCurrentProject();
-      if (!p || !p.videoOrder || p.videoOrder.length === 0) {
-        showToast("합칠 영상이 없습니다.");
-        return;
-      }
-
-      document.getElementById('modal-render').classList.add('active');
-      const progressFill = document.getElementById('render-progress-fill');
-      const statusText = document.getElementById('render-status-text');
-      progressFill.style.width = '10%';
-      statusText.innerText = "영상 데이터를 불러오는 중...";
-
-      try {
-        const vids = await getVideosOfProject(currentProjectId);
-        const orderedVids = p.videoOrder.map(id => vids.find(v => v.id === id)).filter(Boolean);
-
-        const canvas = document.createElement('canvas');
-        canvas.width = 1080;
-        canvas.height = 1920;
-        const ctx = canvas.getContext('2d');
-
-        const stream = canvas.captureStream(30);
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const dest = audioCtx.createMediaStreamDestination();
-
-        let options = { mimeType: 'video/webm;codecs=vp9,opus' };
-        if (!MediaRecorder.isTypeSupported(options.mimeType)) options = { mimeType: 'video/webm' };
-
-        const combinedStream = new MediaStream([
-          ...stream.getVideoTracks(),
-          ...dest.stream.getAudioTracks()
-        ]);
-
-        const recorder = new MediaRecorder(combinedStream, options);
-        let chunks = [];
-        recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-        
-        const renderPromise = new Promise((resolve) => {
-          recorder.onstop = () => {
-            finalStitchedBlob = new Blob(chunks, { type: 'video/webm' });
-            resolve();
-          };
-        });
-
-        recorder.start();
-        progressFill.style.width = '20%';
-        statusText.innerText = "렌더링 시작...";
-
-        // 1. Title Card Rendering if enabled
-        if (p.settings.titleUse && p.settings.titleText) {
-          statusText.innerText = "타이틀 카드 렌더링 중...";
-          let titleBgVid = null;
-          if (p.settings.titleBgVideoId && p.settings.titleBgVideoId !== 'solid') {
-            const bgVData = vids.find(v => v.id === p.settings.titleBgVideoId);
-            if (bgVData) titleBgVid = URL.createObjectURL(bgVData.blob);
-          }
-
-          const durationSec = p.settings.titleDuration || 3;
-          const totalFrames = durationSec * 30;
-          let frameCount = 0;
-
-          await new Promise((resolveTitle) => {
-            if (titleBgVid) {
-              const bgVidEl = document.createElement('video');
-              bgVidEl.src = titleBgVid;
-              bgVidEl.muted = true;
-              bgVidEl.playsInline = true;
-              bgVidEl.onloadedmetadata = () => {
-                bgVidEl.play();
-                function drawTitleFrame() {
-                  frameCount++;
-                  ctx.fillStyle = '#000000';
-                  ctx.fillRect(0, 0, 1080, 1920);
-                  
-                  const vw = bgVidEl.videoWidth || 1080;
-                  const vh = bgVidEl.videoHeight || 1920;
-                  const scale = Math.max(1080 / vw, 1920 / vh);
-                  ctx.drawImage(bgVidEl, (1080 - vw * scale)/2, (1920 - vh * scale)/2, vw * scale, vh * scale);
-
-                  // Dark overlay for readability
-                  ctx.fillStyle = 'rgba(0,0,0,0.4)';
-                  ctx.fillRect(0, 0, 1080, 1920);
-
-                  // Title Text
-                  ctx.fillStyle = '#ffffff';
-                  ctx.font = 'bold 64px sans-serif';
-                  ctx.textAlign = 'center';
-                  ctx.fillText(p.settings.titleText, 540, 960);
-
-                  if (frameCount < totalFrames && !bgVidEl.ended) {
-                    requestAnimationFrame(drawTitleFrame);
-                  } else {
-                    bgVidEl.pause();
-                    URL.revokeObjectURL(titleBgVid);
-                    resolveTitle();
-                  }
-                }
-                requestAnimationFrame(drawTitleFrame);
-              };
-            } else {
-              // Solid background
-              function drawSolidTitle() {
-                frameCount++;
-                ctx.fillStyle = '#111111';
-                ctx.fillRect(0, 0, 1080, 1920);
-
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 64px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(p.settings.titleText, 540, 960);
-
-                if (frameCount < totalFrames) {
-                  requestAnimationFrame(drawSolidTitle);
-                } else {
-                  resolveTitle();
-                }
-              }
-              requestAnimationFrame(drawSolidTitle);
-            }
-          });
-        }
-
-        // 2. Video items rendering
-        for (let i = 0; i < orderedVids.length; i++) {
-          const vData = orderedVids[i];
-          const meta = p.videoMeta[vData.id] || {};
-          const blobUrl = URL.createObjectURL(vData.blob);
-          
-          statusText.innerText = `#${i+1} 영상 합성 중... (${i+1}/${orderedVids.length})`;
-
-          await new Promise((resolveVideo) => {
-            const vidEl = document.createElement('video');
-            vidEl.src = blobUrl;
-            vidEl.muted = !!meta.audioMuted;
-            vidEl.playsInline = true;
-
-            vidEl.onloadedmetadata = () => {
-              let sourceNode = null;
-              if (!meta.audioMuted && audioCtx) {
-                try {
-                  sourceNode = audioCtx.createMediaElementSource(vidEl);
-                  sourceNode.connect(dest);
-                } catch(e) {}
-              }
-
-              vidEl.play().then(() => {
-                function drawFrame() {
-                  if (vidEl.ended || vidEl.paused) {
-                    URL.revokeObjectURL(blobUrl);
-                    resolveVideo();
-                    return;
-                  }
-
-                  ctx.fillStyle = '#000000';
-                  ctx.fillRect(0, 0, 1080, 1920);
-
-                  const vw = vidEl.videoWidth || 1080;
-                  const vh = vidEl.videoHeight || 1920;
-                  const scale = Math.max(1080 / vw, 1920 / vh);
-                  const sw = vw * scale;
-                  const sh = vh * scale;
-                  const sx = (1080 - sw) / 2;
-                  const sy = (1920 - sh) / 2;
-
-                  ctx.drawImage(vidEl, sx, sy, sw, sh);
-
-                  // Draw Timestamp
-                  if (p.settings.showTimestamp && meta.createdAt) {
-                    const timeStr = new Date(meta.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-                    const isTopRight = p.settings.timestampPos === 'top-right';
-                    const tx = isTopRight ? 820 : 60;
-                    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-                    ctx.fillRect(tx, 60, 200, 50);
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 24px sans-serif';
-                    ctx.textAlign = 'left';
-                    ctx.fillText(timeStr, tx + 25, 93);
-                  }
-
-                  // Draw Subtitle
-                  if (meta.subtitle) {
-                    const subSize = p.settings.subSize || 42;
-                    const subColor = p.settings.subColor || '#ffffff';
-                    const subPos = p.settings.subPosition || 'bottom';
-                    
-                    ctx.font = `bold ${subSize}px sans-serif`;
-                    ctx.textAlign = 'center';
-                    const textWidth = ctx.measureText(meta.subtitle).width;
-                    
-                    let py = 1750;
-                    if (subPos === 'top') py = 250;
-                    if (subPos === 'center') py = 960;
-
-                    if (p.settings.subBgUse) {
-                      ctx.fillStyle = 'rgba(0,0,0,0.6)';
-                      ctx.fillRect(540 - textWidth/2 - 30, py - subSize - 10, textWidth + 60, subSize + 30);
-                    }
-
-                    if (p.settings.subShadow) {
-                      ctx.shadowColor = 'rgba(0,0,0,0.8)';
-                      ctx.shadowBlur = 6;
-                    }
-
-                    ctx.fillStyle = subColor;
-                    ctx.fillText(meta.subtitle, 540, py);
-                    ctx.shadowBlur = 0; // reset
-                  }
-
-                  progressFill.style.width = Math.min(95, 20 + Math.floor(((i + (vidEl.currentTime / vidEl.duration)) / orderedVids.length) * 75)) + '%';
-                  requestAnimationFrame(drawFrame);
-                }
-                requestAnimationFrame(drawFrame);
-              }).catch(() => {
-                URL.revokeObjectURL(blobUrl);
-                resolveVideo();
-              });
-            };
-          });
-        }
-
-        recorder.stop();
-        await renderPromise;
-
-        progressFill.style.width = '100%';
-        statusText.innerText = "완료!";
-        setTimeout(() => {
-          closeModal('modal-render');
-          document.getElementById('final-video-player').src = URL.createObjectURL(finalStitchedBlob);
-          navigate('export');
-        }, 500);
-
-      } catch (e) {
-        closeModal('modal-render');
-        showToast("렌더링 오류 발생");
-      }
-    }
-
-    function downloadFinalVideo() {
-      if (!finalStitchedBlob) { showToast("다운로드할 영상이 없습니다."); return; }
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(finalStitchedBlob);
-      a.download = `minivlog_${Date.now()}.webm`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-
-    function escapeHtml(str) {
-      return (str || '').replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[tag] || tag));
-    }
-  </script>
+// 초기 실행
+renderWords();
+updateStats();
+loadDictionary();
+</script>
 </body>
 </html>
